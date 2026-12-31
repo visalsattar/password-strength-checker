@@ -36,3 +36,16 @@ def test_unicode_counts():
 def test_tips_name_missing_types():
     tips = check("lowercaseonly", COMMON)[3]
     assert "Add at least one uppercase letter." in tips and "Add at least one number." in tips
+
+
+def test_leaked_word_with_swaps_or_ending_is_weak():
+    for pw in ("P@ssword1", "P@ssw0rd!", "Password2026!", "Summer2026!"):
+        assert label(pw) == "Weak", pw
+
+
+def test_long_random_ending_is_not_treated_as_a_leaked_word():
+    assert label("Monkey#83920174656") == "Strong"
+
+
+def test_repeated_characters_are_weak():
+    assert label("Aaaaaaaaaaa1!") == "Weak"
