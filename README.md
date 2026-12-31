@@ -16,7 +16,7 @@ It also prints a rough entropy estimate (`length × log2(character pool)`). This
 
 - **Hidden input:** the password is read with `getpass`, so it doesn't appear on screen or in terminal scrollback.
 - **Never printed or saved:** the tool shows only the rating and tips, never the password.
-- **Leaked-password check:** `P@ssword1` passes every "has upper, digit, symbol" rule but sits at the top of attackers' wordlists. The wordlist is SecLists' `10k-most-common.txt`.
+- **Leaked-password check:** `Password1` has upper case, lower case and a digit, but attackers try it early, so it is rated Weak. The wordlist is SecLists' `10k-most-common.txt`.
 - **Unicode-aware:** `str.isupper()`, `isdigit()` and related methods handle non-English letters, so `Çaylak-Şifre-2026` is scored correctly.
 - **Known limit, memory:** Python strings are immutable and can't be wiped from RAM. `del` only drops the reference. A production system would handle secrets in a mutable `bytearray` or in a lower-level language.
 
@@ -29,6 +29,7 @@ python -m pytest -q        # 7 tests
 
 ## Not covered (possible next steps)
 
+- Character swaps on leaked passwords: `P@ssword1` is not in the list, so it is rated Medium
 - Keyboard patterns (`qwerty`) and repeated or sequential characters (`aaaa`, `1234`)
 - Online breach lookup through the Have I Been Pwned k-anonymity API
 - A full estimator such as `zxcvbn`

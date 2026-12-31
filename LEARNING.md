@@ -1,6 +1,6 @@
 # Learning notes
 
-Read this until you can explain every line without looking. "Walk me through your code" is a standard interview question.
+How each part of the code works, and why it is written that way.
 
 ## The constants
 
@@ -123,7 +123,7 @@ The table above is writeup-worthy: "Two passwords my checker rated Strong, and w
 ## Interview questions
 
 **1. Why check against a leaked-password list instead of only enforcing complexity rules?**
-Attackers try leaked passwords first because people reuse them. `P@ssword1` satisfies every complexity rule and is still among the first guesses in any wordlist. A blocklist stops the passwords attackers actually try. Complexity rules only change how a password looks.
+Attackers try leaked passwords first because people reuse them. `Password1` has upper case, lower case and a digit, and is still an early guess. A blocklist stops the passwords attackers actually try. Complexity rules only change how a password looks.
 
 **2. Your tool says `Password2026!` is 85 bits and Strong. Is it?**
 No. The entropy formula assumes random characters. This password is a dictionary word, a capital first letter, a year and `!`, which is the most common mangling pattern. Rule-based cracking finds it almost instantly. The fix is pattern detection or a real estimator such as zxcvbn, not more character-type rules.
