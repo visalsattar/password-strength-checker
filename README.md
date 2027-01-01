@@ -5,6 +5,7 @@ A command-line tool that rates a password **Weak**, **Medium** or **Strong** and
 ## How it rates a password
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 260}}}%%
 flowchart TD
     A(["Password typed (hidden)"]) --> Q1["<b>1. Shorter than<br/>8 characters?</b>"]
     Q1 -->|No| Q2["<b>2. Leaked password?</b><br/>On the 10,000 list, even<br/>after undoing swaps<br/>or a short ending"]
