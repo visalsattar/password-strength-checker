@@ -1,8 +1,31 @@
 # Password Strength Checker
 
-A command-line tool that rates a password **Weak**, **Medium** or **Strong** and tells you how to improve it. Built as Project 1 of the DecodeLabs Cybersecurity internship.
+A command-line tool that rates a password **Weak**, **Medium** or **Strong** and tells you how to improve it. A small personal project.
 
 ## How it rates a password
+
+```mermaid
+flowchart TD
+    A(["Password typed (hidden)"]) --> Q1["<b>1. Shorter than<br/>8 characters?</b>"]
+    Q1 -->|No| Q2["<b>2. Leaked password?</b><br/>On the 10,000 list, even<br/>after undoing swaps<br/>or a short ending"]
+    Q2 -->|No| Q3["<b>3. Fewer than 5<br/>different characters?</b>"]
+    Q3 -->|No| P["<b>4. Add up the score</b><br/>+1 per character type<br/>+1 for 12+ characters<br/>+1 for 16+ characters"]
+    Q1 -->|Yes| W["<b>Weak</b>"]
+    Q2 -->|Yes| W
+    Q3 -->|Yes| W
+    P -->|0 to 2| W
+    P -->|3 to 4| M["<b>Medium</b>"]
+    P -->|5 to 6| S["<b>Strong</b>"]
+
+    classDef step fill:#1f3a5f,stroke:#58a6ff,color:#ffffff
+    classDef bad fill:#8e1519,stroke:#ff7b72,color:#ffffff
+    classDef warn fill:#7a4b00,stroke:#e3b341,color:#ffffff
+    classDef good fill:#14532d,stroke:#56d364,color:#ffffff
+    class Q1,Q2,Q3,P step
+    class W bad
+    class M warn
+    class S good
+```
 
 | Check | Result |
 |---|---|
